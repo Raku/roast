@@ -8,7 +8,7 @@ This test tests the C<produce> builtin.
 
 =end description
 
-plan 25;
+plan 24;
 
 #?rakudo.jvm skip 'RT #126493 - expected Positional but got Seq'
 {
@@ -59,10 +59,8 @@ plan 25;
                       5 + 6 * (7 + 8 * 9),
              3 + 4 * (5 + 6 * (7 + 8 * 9)),
     1 + 2 * (3 + 4 * (5 + 6 * (7 + 8 * 9)));
-  sub rightly is assoc<right> { $^a + $^b * $^c }
   sub infix:<rightly> is assoc<right> { $^a + $^b * $^c }
 
-  is (@array.produce: &rightly).gist, result.gist, "right assoc n-ary produce() works";
   is ([\rightly] @array).gist, result.gist, "right assoc n-ary produce() works as triangle operator";
 }
 

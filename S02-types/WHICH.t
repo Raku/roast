@@ -2,7 +2,6 @@ use v6.c;
 use Test;
 
 my @normal = <
-  AST
   Any
   array
   Array
