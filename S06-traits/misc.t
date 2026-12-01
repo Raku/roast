@@ -101,10 +101,10 @@ lives-ok { boom(42) }, "can modify a copy";
     my $anon2 = <-> $a is readonly, $b { $a++ };
     my $x = 1;
     $anon1($x, $x);
-    is($x, 2,                   '<-> does not override explicit traints (sanity)');
+    is($x, 2,                   '<-> does not override explicit traits (sanity)');
     #?rakudo 2 todo 'is readonly does not override'
-    dies-ok({ $anon2($x, $x) }, '<-> does not override explicit traints');
-    is($x, 2,                   '<-> does not override explicit traints (sanity)');
+    dies-ok({ $anon2($x, $x) }, '<-> does not override explicit traits');
+    is($x, 2,                   '<-> does not override explicit traits (sanity)');
 }
 
 
@@ -118,12 +118,12 @@ lives-ok { boom(42) }, "can modify a copy";
 
 # https://github.com/Raku/old-issue-tracker/issues/6661
 is_run ｢
-    sub foo1 is tighter(&[**]) is tighter(&[**])
+    sub infix:<foo1> is tighter(&[**]) is tighter(&[**])
              is looser(&[**])  is looser(&[**])
              is equiv(&[**])   is equiv(&[**]) {}
-    sub foo2 is rw is rw {}
-    sub foo3 is default is default {}
-    sub foo5 is raw is raw {}
+    sub infix:<foo2> is rw is rw {}
+    sub infix:<foo3> is default is default {}
+    sub infix:<foo5> is raw is raw {}
     -> $ is readonly is readonly {}
     print 'pass';
 ｣, {:err{
