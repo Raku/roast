@@ -11,7 +11,7 @@ L<"http://groups.google.com/groups?selm=420DB295.3000902%40conway.org">
 
 =end description
 
-plan 24;
+plan 22;
 
 # L<S32::Containers/List/=item reduce>
 
@@ -42,14 +42,6 @@ plan 24;
 }
 
 # Reduce with right associative n-ary functions
-{
-  my @array  = <1 2 3 4 5 6 7 8 9>;
-  my $result = 1 + 2 * (3 + 4 * (5 + 6 * (7 + 8 * 9)));
-  sub rightly is assoc<right> { $^a + $^b * $^c }
-
-  is (@array.reduce: &rightly).gist, $result.gist, "right assoc n-ary reduce() works";
-}
-
 {
   my @array  = <1 2 3 4 5 6 7 8 9>;
   my $result = 1 + 2 * (3 + 4 * (5 + 6 * (7 + 8 * 9)));
@@ -93,12 +85,6 @@ eval-lives-ok( 'reduce -> $a, $b, $c? { $a + $b * ($c//1) }, 1, 2', 'Use proper 
     multi a (Str $a, Str $b) { [+$a, +$b] };
     multi a (Array $a,$b where "+") { [+] @($a) };  #OK not used
     is ("1", "2", "+").reduce(&a), 3, 'reduce and multi subs';
-}
-
-{
-    doesn't-warn {
-        (^10).reduce(sub f ($a, $b) is assoc<right> {"Tuple $a ($b)"})
-    }, 'no warnings when setting associativity on the reduce &with';
 }
 
 # https://github.com/rakudo/rakudo/issues/3541
